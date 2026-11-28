@@ -15,6 +15,6 @@ Node.js 22.19+: `npm ci`, `npm run dev`. Validar con `npm test` y `npm run build
 5. Completar WhatsApp (código de país y número, solo dígitos), dirección, horarios y redes en `src/store.config.ts`.
 6. Para Vercel, configurar las mismas variables DORY_ en un proyecto nuevo. Conservar las rutas API de `vercel.json`.
 
-El logo entregado está en `public/logo-dory.jpeg`. El catálogo inicial no contiene productos ni datos comerciales de la tienda anterior. Categorías iniciales propuestas: Regalos, Accesorios y Ocasiones especiales. La bolsa y cookie usan identificadores propios de Dory.
+El logo entregado está en `public/logo-dory.jpeg`. El catálogo contiene 22 productos: 11 en Arreglos para ella, 3 en Detalles para él y 8 en Lazos. Las imágenes originales están alojadas en Supabase Storage y los precios y la disponibilidad quedan por consultar. Se conservan las categorías iniciales Regalos, Accesorios y Ocasiones especiales. La bolsa y cookie usan identificadores propios de Dory.
 
-WhatsApp y credenciales locales configurados. Autenticación administrativa verificada y bucket de fotos creado en Supabase. Pendiente: ejecutar setup.sql en el nuevo proyecto para crear las tablas y cargar los productos reales. Sitio todavía sin publicar.
+WhatsApp y credenciales locales configurados. Tablas y almacenamiento de Supabase operativos; productos e imágenes verificados. El catálogo público consulta la base de datos y usa public/catalog.json como respaldo. Los cambios de productos se administran desde /admin.
