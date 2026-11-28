@@ -1,0 +1,20 @@
+{
+  "categories": [
+    {
+      "id": "regalos",
+      "name": "Regalos",
+      "subtitle": "Para sorprender con cariño"
+    },
+    {
+      "id": "accesorios",
+      "name": "Accesorios",
+      "subtitle": "Pequeños detalles para ti"
+    },
+    {
+      "id": "ocasiones",
+      "name": "Ocasiones especiales",
+      "subtitle": "Celebra cada momento"
+    }
+  ],
+  "products": []
+}
