@@ -92,7 +92,7 @@ export default function App() {
     </nav>{menu && <div className="mobile-menu" id="mobile-menu"><a href="#catalogo" onClick={() => chooseCategory('all')}>Toda la colección</a>{categories.map(c => <button key={c.id} onClick={() => chooseCategory(c.id)}>{c.name}<span>{c.subtitle}</span></button>)}<a href="#nosotros" onClick={() => setMenu(false)}>Nosotros</a></div>}</header>
 
     <main>
-      <section className="hero" id="inicio"><div className="hero-visual" aria-hidden="true"><div className="sport-orbit"/><img src={store.logo} alt=""/><span>HECHO PARA REGALAR SONRISAS</span></div><div className="hero-overlay"/>
+      <section className="hero" id="inicio"><div className="hero-visual"><img src={store.hero.image} alt="Ramos de regalo con carritos, peluche de conejo, flores y globos" width="1359" height="1157" fetchPriority="high"/><span>HECHO PARA REGALAR SONRISAS</span></div><div className="hero-overlay"/>
         <div className="hero-inner"><div className="hero-copy"><span className="eyebrow"><span className="tiny-star">✳</span> {store.hero.eyebrow}</span><h1>{store.hero.title}<br/><em>{store.hero.titleAccent}</em></h1><p>{store.hero.subtitle}</p><a className="button primary" href="#catalogo">Explorar catálogo</a><div className="hero-note"><span className="note-line"/> Un detalle para cada persona especial.</div></div></div>
         <div className="hero-stamp"><Icon name="sun" size={28}/><span>REGALA<br/>ALEGRÍA</span></div>
       </section>
