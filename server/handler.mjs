@@ -15,11 +15,17 @@ async function body(req) { if (req.body) return typeof req.body === 'string' ? J
 export default async function handler(req, res) {
   const send = (status, data) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(data)); };
   try {
-    const action = new URL(req.url, 'http://local').searchParams.get('action') || 'session';
+    const params = new URL(req.url, 'http://local').searchParams;
+    const action = params.get('action') || 'session';
     const method = req.method;
     if (action === 'public' && method === 'GET') {
+      const categoryId = params.get('categoria');
+      if (categoryId !== null && !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(categoryId)) return send(200, { products: [], categories: [] });
       if (!process.env.DORY_SUPABASE_URL || !process.env.DORY_SUPABASE_SERVICE_ROLE_KEY) return send(200, { demo: true });
-      const [p,c] = await Promise.all([db().from('products').select('*').eq('visible',true).order('created_at'),db().from('categories').select('*').order('created_at')]);
+      let productQuery = db().from('products').select('*').eq('visible',true).order('created_at');
+      let categoryQuery = db().from('categories').select('*').order('created_at');
+      if (categoryId !== null) { productQuery = productQuery.eq('categoryId', categoryId); categoryQuery = categoryQuery.eq('id', categoryId); }
+      const [p,c] = await Promise.all([productQuery, categoryQuery]);
       if(p.error || c.error) throw new Error('No se pudo cargar el catálogo.');
       return send(200,{products:p.data,categories:c.data});
     }

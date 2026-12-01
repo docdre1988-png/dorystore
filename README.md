@@ -18,3 +18,9 @@ Node.js 22.19+: `npm ci`, `npm run dev`. Validar con `npm test` y `npm run build
 El logo entregado está en `public/logo-dory.jpeg`. El catálogo contiene 22 productos: 11 en Arreglos para ella, 3 en Detalles para él y 8 en Lazos. Las imágenes originales están alojadas en Supabase Storage y los precios y la disponibilidad quedan por consultar. Se conservan las categorías iniciales Regalos, Accesorios y Ocasiones especiales. La bolsa y cookie usan identificadores propios de Dory.
 
 WhatsApp y credenciales locales configurados. Tablas y almacenamiento de Supabase operativos; productos e imágenes verificados. El catálogo público consulta la base de datos y usa public/catalog.json como respaldo. Los cambios de productos se administran desde /admin.
+
+## Compartir una categoría
+
+En el catálogo general, selecciona una categoría y pulsa **Compartir categoría**. Puedes copiar su enlace, abrir WhatsApp o usar las opciones de compartir del dispositivo. El enlace tiene el formato `/?categoria=ID` y usa el dominio desde el que se comparte.
+
+Al abrirlo, el cliente ve únicamente esa categoría: búsqueda y bolsa propias, sin el hero general, las otras categorías ni el botón Ver todo. Los enlaces conservan el ID aunque cambie el nombre de la categoría. Una categoría inexistente muestra un aviso sin abrir el catálogo general. Esta es una vista pública por categoría, no un control de acceso al catálogo principal.
